@@ -6,6 +6,7 @@ use App\Models\BlogPost;
 use App\Models\LegalDocument;
 use App\Models\SupportArticle;
 use App\Services\Legal\LegalLibrary;
+use App\Services\Seo\ProductPages;
 use Illuminate\Http\Response;
 
 class SitemapController extends Controller
@@ -13,10 +14,15 @@ class SitemapController extends Controller
     /**
      * List crawlable public pages and published content.
      */
-    public function __invoke(LegalLibrary $legal): Response
+    public function __invoke(LegalLibrary $legal, ProductPages $products): Response
     {
+        $productUrls = collect($products->all())
+            ->map(fn (array $page): string => route($page['route']))
+            ->all();
+
         $urls = collect([
             route('home'),
+            ...$productUrls,
             route('pricing'),
             route('contact.show'),
             route('api-docs'),

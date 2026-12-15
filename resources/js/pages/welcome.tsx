@@ -13,6 +13,25 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { dashboard, pricing } from '@/routes';
 import { create as clientSignup } from '@/routes/client-registration';
+import {
+    bulkSms,
+    emailMarketing,
+    features,
+    smsApi,
+    voiceBroadcast,
+} from '@/routes/products';
+
+/**
+ * The commercial landing pages the home page links to, so a visitor can read
+ * about one channel or the API before signing up.
+ */
+const PRODUCT_LINKS = [
+    { label: 'Platform features', href: features() },
+    { label: 'Bulk SMS', href: bulkSms() },
+    { label: 'Voice broadcast', href: voiceBroadcast() },
+    { label: 'Email marketing', href: emailMarketing() },
+    { label: 'SMS API & SMPP', href: smsApi() },
+];
 
 export default function Welcome() {
     const { auth } = usePage().props;
@@ -174,6 +193,21 @@ export default function Welcome() {
                             </div>
                         </div>
                     </div>
+                </div>
+            </section>
+
+            <section aria-label="Product pages" className="mt-4">
+                <div className="flex flex-wrap gap-2">
+                    {PRODUCT_LINKS.map((link) => (
+                        <Link
+                            key={link.label}
+                            href={link.href}
+                            className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-card px-3 py-1.5 text-xs font-medium text-muted-foreground shadow-sm transition-colors hover:border-brand/40 hover:text-foreground"
+                        >
+                            {link.label}
+                            <ArrowRight className="size-3.5" />
+                        </Link>
+                    ))}
                 </div>
             </section>
 

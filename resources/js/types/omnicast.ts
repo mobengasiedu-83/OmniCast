@@ -1693,3 +1693,62 @@ export type AnnouncementSeverityOption = {
     label: string;
     tone: string;
 };
+
+/** One feature card on a product landing page. */
+export type ProductFeature = {
+    icon: string;
+    title: string;
+    copy: string;
+};
+
+/** One numbered step in the "how it works" list of a product landing page. */
+export type ProductStep = {
+    title: string;
+    copy: string;
+};
+
+/** One question and its answer on a product landing page. */
+export type ProductFaq = {
+    question: string;
+    answer: string;
+};
+
+/** A product landing page as the controller sends it. */
+export type ProductPage = {
+    slug: string;
+    route: string;
+    url: string;
+    label: string;
+    eyebrow: string;
+    title: string;
+    meta_title: string;
+    meta_description: string;
+    service_type: string;
+    lede: string;
+    features: ProductFeature[];
+    steps: ProductStep[];
+    faqs: ProductFaq[];
+};
+
+/** Another product landing page linked from the one being read. */
+export type ProductRelatedLink = {
+    slug: string;
+    label: string;
+    title: string;
+    summary: string;
+    url: string;
+};
+
+/** One entry in the product switcher every landing page carries. */
+export type ProductNavigationEntry = {
+    slug: string;
+    label: string;
+    title: string;
+};
+
+/** A published article linked from the bottom of a landing page. */
+export type ProductArticleLink = {
+    title: string;
+    url: string;
+    category: string | null;
+};

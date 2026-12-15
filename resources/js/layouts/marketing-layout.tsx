@@ -11,6 +11,13 @@ import { show as contactPage } from '@/routes/contact';
 import { index as helpCentre } from '@/routes/help';
 import { index as blogIndex } from '@/routes/blog';
 import { index as legalIndex, show as legalDocument } from '@/routes/legal';
+import {
+    bulkSms,
+    emailMarketing,
+    features,
+    smsApi,
+    voiceBroadcast,
+} from '@/routes/products';
 
 /**
  * The five policy documents, in the order the footer lists them.
@@ -24,6 +31,20 @@ const LEGAL_LINKS: { label: string; slug: string }[] = [
     { label: 'Acceptable use', slug: 'acceptable-use' },
     { label: 'Refund & wallet', slug: 'refund-wallet' },
     { label: 'Data processing', slug: 'data-processing-agreement' },
+];
+
+/**
+ * The commercial landing pages listed in the footer, in navigation order.
+ *
+ * The five URLs are the ones the sitemap advertises; keeping them in one list
+ * means every marketing page links to all of them.
+ */
+const PRODUCT_LINKS: { label: string; href: ReturnType<typeof features> }[] = [
+    { label: 'Platform features', href: features() },
+    { label: 'Bulk SMS', href: bulkSms() },
+    { label: 'Voice broadcast', href: voiceBroadcast() },
+    { label: 'Email marketing', href: emailMarketing() },
+    { label: 'SMS API & SMPP', href: smsApi() },
 ];
 
 /**
@@ -159,7 +180,24 @@ export default function MarketingLayout({ children }: { children: ReactNode }) {
                         </p>
                     </div>
 
-                    <div className="grid gap-6 sm:grid-cols-2">
+                    <div className="grid gap-6 sm:grid-cols-3">
+                        <div>
+                            <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+                                Products
+                            </p>
+                            <nav className="mt-2 flex flex-col gap-1.5 text-xs text-muted-foreground">
+                                {PRODUCT_LINKS.map((link) => (
+                                    <Link
+                                        key={link.label}
+                                        href={link.href}
+                                        className="hover:text-foreground"
+                                    >
+                                        {link.label}
+                                    </Link>
+                                ))}
+                            </nav>
+                        </div>
+
                         <div>
                             <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
                                 Platform

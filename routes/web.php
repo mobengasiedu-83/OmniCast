@@ -15,6 +15,7 @@ use App\Http\Controllers\EmailAttachmentController;
 use App\Http\Controllers\EmailImageController;
 use App\Http\Controllers\EmailWebhookController;
 use App\Http\Controllers\HelpCentreController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\Legal\LegalPageController;
 use App\Http\Controllers\MetaWhatsAppConnectionController;
@@ -22,6 +23,7 @@ use App\Http\Controllers\MobileMoneyCheckoutController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\PaystackWebhookController;
 use App\Http\Controllers\PricingController;
+use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\SenderIdController;
 use App\Http\Controllers\Settings\AutomationRunController;
@@ -43,9 +45,28 @@ use App\Http\Controllers\Webhooks\MetaWhatsAppWebhookController;
 use App\Http\Controllers\Webhooks\WhatsAppProviderEventController;
 use App\Http\Controllers\WhatsAppController;
 use App\Http\Controllers\WhatsAppMediaController;
+use App\Services\Seo\ProductPages;
 use Illuminate\Support\Facades\Route;
 
-Route::inertia('/', 'welcome')->name('home');
+Route::get('/', HomeController::class)->name('home');
+
+/*
+|--------------------------------------------------------------------------
+| Product pages
+|--------------------------------------------------------------------------
+|
+| The commercial landing pages. Their copy lives in App\Services\Seo\ProductPages
+| so one catalogue feeds the page props, the schema.org payload and the sitemap;
+| each page is registered under its own route name, with the slug it is looked
+| up by passed as a route default.
+|
+*/
+
+foreach (app(ProductPages::class)->all() as $slug => $page) {
+    Route::get($slug, ProductController::class)
+        ->defaults('product', $slug)
+        ->name($page['route']);
+}
 
 Route::get('sitemap.xml', SitemapController::class)->name('sitemap');
 
